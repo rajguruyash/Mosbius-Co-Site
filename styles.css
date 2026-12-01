@@ -146,18 +146,42 @@ section { padding: 64px 0; position: relative; overflow: hidden; }
   backdrop-filter: blur(6px);
   border-bottom: 2px solid var(--navy);
 }
-.nav .shell { display: flex; align-items: center; gap: 18px; height: 58px; }
+.nav .shell { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 64px; }
 .brand {
-  display: flex; align-items: center; gap: 10px;
-  font-family: var(--pixel); font-size: 12px; color: var(--ink); text-decoration: none;
+  display: flex; align-items: center; gap: 10px; white-space: nowrap;
+  font-family: var(--pixel); font-size: 14px; color: var(--ink); text-decoration: none;
 }
 .brand .mark { image-rendering: pixelated; border: 2px solid var(--navy); }
-.nav-links { margin-left: auto; display: flex; gap: 18px; flex-wrap: wrap; }
-.nav-links a {
-  font-family: var(--pixel); font-size: 9px; letter-spacing: 0.6px;
-  color: var(--ink); text-decoration: none; padding: 6px 2px; border-bottom: 2px solid transparent;
+/* The bar holds the two things people come for; everything else is in the menu. */
+.nav-actions { display: flex; align-items: center; gap: 12px; }
+.nav-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px; height: 40px; padding: 0 15px;
+  font-family: var(--pixel); font-size: 9px; letter-spacing: .4px; white-space: nowrap; text-decoration: none; cursor: pointer;
+  color: var(--ink); background: var(--paper); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--navy);
+  transition: transform .08s steps(2), box-shadow .08s steps(2);
 }
-.nav-links a:hover, .nav-links a:focus-visible { border-bottom-color: var(--blue); color: var(--blue-ink); }
+.nav-btn:hover, .nav-btn:focus-visible { transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--navy); }
+.nav-btn-primary { background: var(--yellow); }
+.nav-btn svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
+.menu { position: relative; }
+.menu summary { list-style: none; width: 44px; padding: 0; -webkit-user-select: none; user-select: none; }
+.menu summary::-webkit-details-marker { display: none; }
+.menu summary::marker { content: ''; }
+.menu .menu-cross, .menu[open] .menu-bars { display: none; }
+.menu[open] .menu-cross { display: block; }
+.menu-panel {
+  position: absolute; top: calc(100% + 12px); right: 0; width: max-content; min-width: 224px;
+  max-height: calc(100vh - 90px); max-height: calc(100dvh - 90px); overflow-y: auto; overscroll-behavior: contain;
+  display: flex; flex-direction: column; padding: 8px;
+  background: var(--paper); border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--navy), var(--lift);
+}
+.menu-panel a {
+  flex: none; font-family: var(--pixel); font-size: 9px; letter-spacing: .5px; color: var(--ink); text-decoration: none;
+  padding: 12px 10px; border: 2px solid transparent;
+}
+.menu-panel a:hover, .menu-panel a:focus-visible { background: var(--bevel); border-color: var(--navy); }
+.menu-panel a[aria-current='page'] { background: var(--yellow); border-color: var(--ink); }
+.menu-panel hr { flex: none; width: calc(100% - 8px); margin: 6px 4px; border: 0; border-top: 2px solid var(--bevel); }
 
 /* ─── buttons ───────────────────────────────────────────────────────────── */
 
@@ -185,8 +209,31 @@ section { padding: 64px 0; position: relative; overflow: hidden; }
     url('assets/scene/skyline.png') repeat-x top center / auto 210px,
     linear-gradient(180deg, #a6aab6 0%, #969aa6 70%);
 }
-.hero-copy { padding: 54px 0 30px; max-width: 46rem; }
-.hero-note { font-size: 14px; color: #241f2b; max-width: 52ch; }
+.hero-copy { padding: 54px 0 30px; text-align: center; }
+.hero-copy .lede { margin-inline: auto; }
+.hero-copy .actions { justify-content: center; }
+.hero-note { font-size: 14px; color: #241f2b; max-width: 52ch; margin-inline: auto; }
+
+/* The big title, with some of the crew standing between the words. Sizes step in eights, the pixel face's own grid. */
+.hero-title { font-size: 64px; line-height: 1.5; letter-spacing: -1px; word-spacing: -.35em; margin: 6px 0 22px; }
+.hero-title .line { display: block; }
+.hero-title .crew { display: inline-block; white-space: nowrap; vertical-align: baseline; }
+.hero-title img { display: inline-block; width: 54px; height: 84px; vertical-align: baseline; image-rendering: pixelated; }
+.hero-title img + img { margin-left: 8px; }
+@media (max-width: 1199px) {
+  .hero-title { font-size: 48px; }
+  .hero-title img { width: 36px; height: 56px; }
+}
+@media (max-width: 899px) { .hero-title { font-size: 40px; } }
+@media (max-width: 759px) {
+  .hero-title { font-size: 32px; }
+  .hero-title .line { display: inline; }
+}
+@media (max-width: 479px) {
+  .hero-title { font-size: clamp(24px, 7.4vw, 32px); line-height: 1.7; }
+  .hero-title img { width: 27px; height: 42px; }
+  .hero-title img + img { margin-left: 4px; }
+}
 
 /* A scene fills its stage, with the bubble layer over it. */
 .stage { position: relative; width: 100%; line-height: 0; }
@@ -446,7 +493,6 @@ code {
 
 /* ─── the releases page ─────────────────────────────────────────────────── */
 
-.nav-links a[aria-current='page'] { border-bottom-color: var(--navy); }
 .releases-title { margin: 0 0 14px; }
 .releases { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); margin-bottom: 18px; }
 .release { display: flex; flex-direction: column; background: var(--paper); border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--navy), var(--lift); padding: 16px; }
@@ -476,7 +522,6 @@ section.in-action { padding-top: 40px; }
 .film.is-tall video { aspect-ratio: 9 / 16; }
 .film figcaption { margin-top: 16px; text-align: center; font-size: 13.5px; color: #cfd4e0; }
 .try { margin-top: 30px; text-align: center; }
-.try .fine { margin: 16px 0 0; font-size: 14px; overflow-wrap: anywhere; }
 
 /* the player: controls in frosted glass over the picture, as Safari draws them */
 .player { position: relative; overflow: hidden; -webkit-tap-highlight-color: transparent; }
@@ -570,18 +615,9 @@ footer a { color: var(--yellow); }
 
 /* ─── responsive ────────────────────────────────────────────────────────── */
 
-/* The nav holds more links than it did, and the pixel typeface is wide, so the
-   links drop out in tiers before they can wrap under the bar. */
-.nav-links { gap: 16px; }
-@media (max-width: 1279px) { .nav-xwide { display: none; } }
-@media (max-width: 1099px) { .nav-wide { display: none; } }
-@media (max-width: 880px) { .nav-links { gap: 12px; } }
-@media (max-width: 959px) { .nav-mid { display: none; } }
-@media (max-width: 767px) { .nav-more { display: none; } }
-
 @media (min-width: 961px) {
   /* the agent's panel keeps you company down the list of cards */
-  .plug-grid .agent-panel { position: sticky; top: 74px; }
+  .plug-grid .agent-panel { position: sticky; top: 80px; }
 }
 @media (max-width: 960px) {
   .plug-grid, .demo, footer .shell { grid-template-columns: 1fr; }
@@ -604,26 +640,23 @@ footer a { color: var(--yellow); }
   .hero-copy { padding: 34px 0 22px; }
   .bubble { font-size: 7.5px; max-width: 150px; padding: 6px 7px; }
   .horn-mark::after { width: 360px; height: 320px; background-size: 360px 360px; right: -120px; }
-  /* The pixel typeface is wide; at phone width only the two links that
-     actually take you somewhere survive, and the brand stops wrapping. */
-  .nav .shell { height: 52px; gap: 10px; flex-wrap: nowrap; }
-  .brand { font-size: 10px; white-space: nowrap; }
-  .nav-links { gap: 12px; flex-wrap: nowrap; }
-  .nav-links a { font-size: 8px; white-space: nowrap; }
-  .nav-more { display: none; }
+  /* The pixel typeface is wide: smaller buttons at phone width, and GitHub keeps only its mark. */
+  .nav .shell { height: 56px; gap: 8px; }
+  .brand { font-size: 10px; gap: 8px; }
+  .nav-actions { gap: 8px; }
+  .nav-btn { height: 36px; padding: 0 10px; font-size: 8px; }
+  .nav-github { width: 38px; padding: 0; }
+  .nav-github span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .menu summary { width: 40px; }
   .btn { font-size: 9px; padding: 11px 12px; }
 }
 
-/* on a narrow phone the pixel typeface has room for two links beside the brand; each page drops the one it needs least */
-@media (max-width: 480px) {
-  .nav-links a.nav-slim { display: none; }
+/* narrow phones: GitHub waits in the menu so the bar stays on one line */
+@media (max-width: 379px) {
+  .nav-github { display: none; }
 }
-
-/* the narrowest phones: the brand and the two links that are left still have to share one line */
-@media (max-width: 359px) {
-  .nav .shell { gap: 6px; }
-  .brand { font-size: 8px; gap: 6px; }
-  .nav-links { gap: 8px; }
+@media (max-width: 339px) {
+  .brand { font-size: 9px; gap: 6px; }
 }
 
 /* ─── reduced motion ────────────────────────────────────────────────────── */
